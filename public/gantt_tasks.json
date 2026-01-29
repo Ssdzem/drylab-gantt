@@ -1,0 +1,217 @@
+{
+  "tasks": [
+    {
+      "id": 1,
+      "title": "Reclutamiento/CC",
+      "aim": "definition",
+      "Phase": "Aim I - Phase I",
+      "start": "2026-03-01",
+      "end": "2026-05-31",
+      "t_start_month": 0,
+      "t_end_month": 2,
+      "description": " \u2022 Select public scRNA-seq / spatial / bulk liver datasets relevant to senescence & fibrosis \u2022 QC, cell annotation harmonization, and metadata standardization \u2022 Define reproducible preprocessing + integration plan",
+      "deliverables": [
+        "Curated dataset registry (table + metadata dictionary)",
+        "Reproducible QC & preprocessing notebooks/pipeline"
+      ],
+      "event_type": "task"
+    },
+    {
+      "id": 2,
+      "title": "Puntaje Sen",
+      "aim": "definition",
+      "Phase": "Aim I - Phase II",
+      "start": "2026-06-01",
+      "end": "2026-09-30",
+      "t_start_month": 3,
+      "t_end_month": 6,
+      "description": " \u2022 Define senescence-positive macrophage seeds and negative/background sets \u2022 Compute baseline module scores and candidate marker panels \u2022 Establish evaluation metrics and sanity checks",
+      "deliverables": [
+        "SMIF candidate gene set v0",
+        "Seed definitions + evaluation criteria"
+      ],
+      "event_type": "task"
+    },
+    {
+      "id": 3,
+      "title": "Aprendizaje PU",
+      "aim": "definition",
+      "Phase": "Aim I - Phase III",
+      "start": "2026-10-01",
+      "end": "2027-02-28",
+      "t_start_month": 7,
+      "t_end_month": 11,
+      "description": " \u2022 Train PU-learning classifier to separate senescent-like macrophages from activation confounders \u2022 Cross-dataset validation (human + mouse where applicable) \u2022 Calibrate interpretable SMIF score and thresholds",
+      "deliverables": [
+        "SMIF classifier v1 (code + model card)",
+        "Performance report across datasets"
+      ],
+      "event_type": "task"
+    },
+    {
+      "id": 6,
+      "title": "Reclutamiento/CC",
+      "aim": "validation",
+      "Phase": "Aim II - Phase I",
+      "start": "2027-02-01",
+      "end": "2027-03-31",
+      "t_start_month": 11,
+      "t_end_month": 12,
+      "description": " \u2022 Curate biopsy-proven NAFLD/MASH/cirrhosis cohorts with clinical covariates \u2022 Standardize endpoints (fibrosis stage, activity, etc.) and covariate coding \u2022 Lock analysis plan and QC checks",
+      "deliverables": [
+        "Cohort-ready analysis dataset(s) + data dictionary",
+        "Pre-registered/statistical analysis plan"
+      ],
+      "event_type": "task"
+    },
+    {
+      "id": 7,
+      "title": "Puntaje SMIF",
+      "aim": "validation",
+      "Phase": "Aim II - Phase II",
+      "start": "2027-04-01",
+      "end": "2027-06-30",
+      "t_start_month": 13,
+      "t_end_month": 15,
+      "description": " \u2022 Apply SMIF score to cohorts (bulk or single-cell derived) \u2022 Deconvolve macrophage components where needed \u2022 Connect cohort-level signals back to macrophage states/niches",
+      "deliverables": [
+        "Cohort SMIF scoring results (tables)",
+        "Macrophage mapping/deconvolution outputs"
+      ],
+      "event_type": "task"
+    },
+    {
+      "id": 8,
+      "title": "Associación",
+      "aim": "validation",
+      "Phase": "Aim II - Phase III",
+      "start": "2027-05-01",
+      "end": "2027-08-31",
+      "t_start_month": 14,
+      "t_end_month": 17,
+      "description": " \u2022 Association testing: SMIF vs fibrosis/activity with covariate adjustment \u2022 Predictive modeling + calibration; subgroup and sensitivity analyses \u2022 Document limitations and confounder checks",
+      "deliverables": [
+        "Main association models + sensitivity analysis report",
+        "Predictive model results (AUC/calibration plots)"
+      ],
+      "event_type": "task"
+    },
+    {
+      "id": 9,
+      "title": "Robustez y reporte",
+      "aim": "validation",
+      "Phase": "Aim II - Phase IV",
+      "start": "2027-09-01",
+      "end": "2027-12-31",
+      "t_start_month": 18,
+      "t_end_month": 21,
+      "description": " \u2022 External validation summary and robustness checks \u2022 Finalize figures, tables, and writing deliverables \u2022 Release code, documentation, and reproducible artifacts",
+      "deliverables": [
+        "Reproducible release (repo + docs + environments)",
+        "Manuscript-ready figure/table set"
+      ],
+      "event_type": "task"
+    }
+  ],
+  "milestones": [
+    {
+      "id": 101,
+      "title": "tutoral I",
+      "category": "review",
+      "date": "2026-04-01",
+      "start": "2026-04-01",
+      "end": "2026-04-01",
+      "t_start_month": 4,
+      "t_end_month": 4,
+      "event_type": "milestone"
+    },
+    {
+      "id": 102,
+      "title": "tutoral II",
+      "category": "review",
+      "date": "2026-10-01",
+      "start": "2026-10-01",
+      "end": "2026-10-01",
+      "t_start_month": 10,
+      "t_end_month": 10,
+      "event_type": "milestone"
+    },
+    {
+      "id": 103,
+      "title": "Articulo Revisión",
+      "category": "manuscript",
+      "date": "2026-07-01",
+      "start": "2026-07-01",
+      "end": "2026-07-01",
+      "t_start_month": 6,
+      "t_end_month": 6,
+      "event_type": "milestone"
+    },
+    {
+      "id": 103,
+      "title": "Tutoral III",
+      "category": "review",
+      "date": "2027-04-01",
+      "start": "2027-04-01",
+      "end": "2027-04-01",
+      "t_start_month": 16,
+      "t_end_month": 16,
+      "event_type": "milestone"
+    },
+    {
+      "id": 104,
+      "title": "Tutoral IV",
+      "category": "review",
+      "date": "2027-09-01",
+      "start": "2027-09-01",
+      "end": "2027-09-01",
+      "t_start_month": 21,
+      "t_end_month": 21,
+      "event_type": "milestone"
+    },
+    {
+      "id": 111,
+      "title": "Examen candidatura",
+      "category": "exam",
+      "date": "2027-03-01",
+      "start": "2027-03-01",
+      "end": "2027-03-01",
+      "t_start_month": 15,
+      "t_end_month": 15,
+      "event_type": "milestone"
+    },
+    {
+      "id": 108,
+      "title": "Articulo Enfoque I",
+      "category": "manuscript",
+      "date": "2027-01-01",
+      "start": "2027-01-01",
+      "end": "2027-01-01",
+      "t_start_month": 13,
+      "t_end_month": 13,
+      "event_type": "milestone"
+    },
+    {
+      "id": 109,
+      "title": "Articulo Enfoque II",
+      "category": "manuscript",
+      "date": "2027-09-01",
+      "start": "2027-09-01",
+      "end": "2027-09-01",
+      "t_start_month": 21,
+      "t_end_month": 21,
+      "event_type": "milestone"
+    },
+    {
+      "id": 112,
+      "title": "Defensa Tesis",
+      "category": "defense",
+      "date": "2027-10-15",
+      "start": "2027-10-15",
+      "end": "2027-10-15",
+      "t_start_month": 21,
+      "t_end_month": 21,
+      "event_type": "milestone"
+    }
+  ]
+}
