@@ -42,6 +42,102 @@ const MILESTONE_DEFAULT_STYLE = { line: "rgba(129,140,248,0.4)", dot: "#818cf8" 
 
 const uniq = (arr) => Array.from(new Set(arr));
 
+const LANGS = {
+  en: "en",
+  es: "es",
+};
+
+const UI_TEXT = {
+  en: {
+    language: "Language",
+    aim: "Aim",
+    milestones: "Milestones",
+    hideMilestones: "Hide milestones",
+    showMilestones: "Show milestones",
+    reset: "Reset",
+    fitAll: "Fit all",
+    saveAsPng: "Save as PNG",
+    close: "Close",
+    details: "Details",
+    description: "Description",
+    output: "Output",
+    clear: "Clear",
+    noDescription: "No description.",
+    noDeliverables: "No deliverables.",
+    footerVerb: "Put",
+  },
+  es: {
+    language: "Idioma",
+    aim: "Enfoque",
+    milestones: "Hitos",
+    hideMilestones: "Ocultar hitos",
+    showMilestones: "Mostrar hitos",
+    reset: "Reiniciar",
+    fitAll: "Ajustar todo",
+    saveAsPng: "Guardar PNG",
+    close: "Cerrar",
+    details: "Detalles",
+    description: "Descripción",
+    output: "Entregables",
+    clear: "Limpiar",
+    noDescription: "Sin descripción.",
+    noDeliverables: "Sin entregables.",
+    footerVerb: "Coloca",
+  },
+};
+
+const AIM_LABELS = {
+  en: {
+    definition: "Definition",
+    exploration: "Exploration",
+    validation: "Clinical Association",
+    causality: "Causality",
+    casuality: "Causality",
+  },
+  es: {
+    definition: "Definición",
+    exploration: "Exploración",
+    validation: "Asociación Clinica",
+    causality: "Causalidad",
+    casuality: "Causalidad",
+  },
+};
+
+const MILESTONE_LABELS = {
+  en: {
+    review: "Review",
+    manuscript: "Manuscript",
+    exam: "Exam",
+    defense: "Defense",
+  },
+  es: {
+    review: "Tutoría",
+    manuscript: "Artículo",
+    exam: "Examen",
+    defense: "Defensa",
+  },
+};
+
+function labelCategory(category, lang) {
+  const key = String(category || "").toLowerCase();
+  return MILESTONE_LABELS[lang]?.[key] || category || "";
+}
+
+function labelAim(aim, lang) {
+  const key = String(aim || "").toLowerCase();
+  return AIM_LABELS[lang]?.[key] || aim || "";
+}
+
+function labelMilestone(milestone, lang) {
+  const key = String(milestone?.category || "").toLowerCase();
+  const base = MILESTONE_LABELS[lang]?.[key];
+  if (!base) return milestone?.title || "";
+
+  const title = String(milestone?.title || "").trim();
+  const suffix = title ? ` — ${title}` : "";
+  return `${base}${suffix}`;
+}
+
 function parseDescription(text) {
   if (!text) return [];
   return String(text)
@@ -119,6 +215,7 @@ function getTaskMonthBounds(task) {
 }
 
 export default function App() {
+  const [lang, setLang] = useState(LANGS.es);
   const [tasks, setTasks] = useState([]);
   const [milestones, setMilestones] = useState([]);
   const [zoom, setZoom] = useState(1);
@@ -128,6 +225,8 @@ export default function App() {
   const [activeAims, setActiveAims] = useState(new Set());
   const [showMilestones, setShowMilestones] = useState(true);
   const [activeCategories, setActiveCategories] = useState(new Set());
+
+  const t = UI_TEXT[lang] || UI_TEXT.en;
 
   const timelineRef = useRef(null);
 
@@ -274,7 +373,7 @@ export default function App() {
     sorted.forEach((m) => {
       const idx = typeof m.t_start_month === "number" ? m.t_start_month : 0;
       const xCenter = LEFT_COL_WIDTH + idx * monthWidth + monthWidth / 2;
-      const title = m.title || "";
+      const title = labelMilestone(m, lang);
       const approxWidth = Math.max(40, title.length * 6.5 + 20);
       const minLeft = LEFT_COL_WIDTH + 4;
 
@@ -382,6 +481,17 @@ export default function App() {
         </div>
         <div className="flex flex-wrap items-center gap-3">
           <div className="flex items-center gap-2 bg-neutral-900 border border-neutral-800 rounded-xl px-3 py-2">
+            <span className="text-sm text-neutral-400">{t.language}</span>
+            <button
+              type="button"
+              onClick={() => setLang((v) => (v === LANGS.es ? LANGS.en : LANGS.es))}
+              className="rounded-lg border border-neutral-800 bg-neutral-950 px-2.5 py-1 text-xs hover:bg-neutral-800"
+              aria-label="Toggle language"
+            >
+              {lang === LANGS.es ? "ES" : "EN"}
+            </button>
+          </div>
+          <div className="flex items-center gap-2 bg-neutral-900 border border-neutral-800 rounded-xl px-3 py-2">
             <span className="text-sm text-neutral-400">Zoom</span>
             <input
               type="range"
@@ -394,17 +504,17 @@ export default function App() {
             />
           </div>
           <button onClick={zoomToFit} className="rounded-xl border border-neutral-800 bg-neutral-900 px-3 py-2 text-sm hover:bg-neutral-800">
-            Fit all
+            {t.fitAll}
           </button>
           <button onClick={saveAsPNG} className="rounded-xl border border-neutral-800 bg-neutral-900 px-3 py-2 text-sm hover:bg-neutral-800">
-            Save as PNG
+            {t.saveAsPng}
           </button>
         </div>
       </div>
 
       {/* Filters */}
       <div className="mb-3 flex flex-wrap items-center gap-2">
-        <span className="text-xs uppercase tracking-wider text-neutral-400">Aim</span>
+        <span className="text-xs uppercase tracking-wider text-neutral-400">{t.aim}</span>
         {aims.map((aim) => (
           <button
             key={aim}
@@ -416,24 +526,24 @@ export default function App() {
             }`}
           >
             <span className={`h-2.5 w-2.5 rounded-full ${aim === "validation" ? "bg-emerald-500" : "bg-sky-500"}`} />
-            {aim}
+            {labelAim(aim, lang)}
           </button>
         ))}
         <button onClick={resetFilters} className="ml-2 rounded-full border border-neutral-800 bg-neutral-900 px-2.5 py-1 text-xs hover:bg-neutral-800">
-          Reset
+          {t.reset}
         </button>
       </div>
 
       {/* Milestones */}
       <div className="mb-4 flex flex-wrap items-center gap-2">
-        <span className="text-xs uppercase tracking-wider text-neutral-400">Milestones</span>
+        <span className="text-xs uppercase tracking-wider text-neutral-400">{t.milestones}</span>
         <button
           onClick={() => setShowMilestones((v) => !v)}
           className={`rounded-full border px-3 py-1.5 text-xs transition-all ${
             showMilestones ? "border-neutral-700 bg-neutral-900 hover:bg-neutral-800" : "border-neutral-800 bg-neutral-950 opacity-60 hover:opacity-80"
           }`}
         >
-          {showMilestones ? "Hide milestones" : "Show milestones"}
+          {showMilestones ? t.hideMilestones : t.showMilestones}
         </button>
         {showMilestones &&
           categories.map((cat) => {
@@ -449,7 +559,7 @@ export default function App() {
                 }`}
               >
                 <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: style.dot }} />
-                {cat}
+                {labelCategory(cat, lang)}
               </button>
             );
           })}
@@ -461,7 +571,7 @@ export default function App() {
           {/* Sticky top header */}
           <div className="sticky top-0 z-20 flex items-stretch bg-neutral-900/95 backdrop-blur border-b border-neutral-800" style={{ height: HEADER_H }}>
             <div className="flex items-center justify-start px-4 text-sm text-neutral-300" style={{ width: LEFT_COL_WIDTH }}>
-              Aim
+              {t.aim}
             </div>
 
             <div className="relative flex-1">
@@ -517,7 +627,7 @@ export default function App() {
                   className="flex items-center justify-start px-4 text-sm font-medium text-neutral-200 border-r border-neutral-800 bg-neutral-900/95 backdrop-blur rounded-r-xl"
                   style={{ width: LEFT_COL_WIDTH, height: groupH }}
                 >
-                  {g.aim}
+                  {labelAim(g.aim, lang)}
                 </div>
               </div>
             );
@@ -614,7 +724,7 @@ export default function App() {
 
       {/* Footer */}
       <div className="mt-6 text-xs text-neutral-500">
-        Put <code>gantt_tasks.json</code> in <code>/public</code> with <code>{"{ tasks: [...], milestones: [...] }"}</code>.
+        {t.footerVerb} <code>gantt_tasks.json</code> in <code>/public</code> with <code>{"{ tasks: [...], milestones: [...] }"}</code>.
       </div>
 
       {/* Portal drawer (reliable for overflow/stacking-context issues) */}
@@ -628,7 +738,7 @@ export default function App() {
             <aside className="fixed right-0 top-0 z-[9999] h-full w-full max-w-xl border-l border-neutral-800 bg-neutral-950/95 backdrop-blur-xl shadow-2xl">
               <div className="flex items-center justify-between px-5 py-4 border-b border-neutral-800">
                 <div>
-                  <div className="text-sm text-neutral-400">{selected?.aim || "Details"}</div>
+                  <div className="text-sm text-neutral-400">{selected?.aim ? labelAim(selected?.aim, lang) : t.details}</div>
                   <div className="text-lg font-semibold line-clamp-2">{selected?.title}</div>
                   <div className="text-xs text-neutral-400 mt-1">
                     {parseLocalYMD(selected?.start)?.toLocaleDateString()} – {parseLocalYMD(selected?.end)?.toLocaleDateString()}
@@ -639,7 +749,7 @@ export default function App() {
                   onClick={() => setSelected(null)}
                   className="rounded-lg border border-neutral-800 bg-neutral-900 px-3 py-1.5 text-sm hover:bg-neutral-800"
                 >
-                  Close
+                  {t.close}
                 </button>
               </div>
 
@@ -650,14 +760,14 @@ export default function App() {
                     onClick={() => setTab("desc")}
                     className={`px-3 py-1.5 text-sm rounded-md ${tab === "desc" ? "bg-neutral-800" : "hover:bg-neutral-800/60"}`}
                   >
-                    Description
+                    {t.description}
                   </button>
                   <button
                     type="button"
                     onClick={() => setTab("out")}
                     className={`px-3 py-1.5 text-sm rounded-md ${tab === "out" ? "bg-neutral-800" : "hover:bg-neutral-800/60"}`}
                   >
-                    Output
+                    {t.output}
                   </button>
                 </div>
 
@@ -670,7 +780,7 @@ export default function App() {
                         </li>
                       ))
                     ) : (
-                      <li className="text-neutral-400">No description.</li>
+                      <li className="text-neutral-400">{t.noDescription}</li>
                     )}
                   </ul>
                 )}
@@ -683,7 +793,7 @@ export default function App() {
                         onClick={() => clearChecklist(selected.id)}
                         className="rounded-md border border-neutral-800 bg-neutral-900 px-2.5 py-1 text-xs hover:bg-neutral-800"
                       >
-                        Clear
+                        {t.clear}
                       </button>
                     </div>
                     <ul className="space-y-2">
@@ -709,7 +819,7 @@ export default function App() {
                           );
                         })
                       ) : (
-                        <li className="text-neutral-400">No deliverables.</li>
+                        <li className="text-neutral-400">{t.noDeliverables}</li>
                       )}
                     </ul>
                   </div>
